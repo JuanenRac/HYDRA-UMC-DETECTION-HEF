@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.2] - Token and password files saved with a byte order mark are read
 
 - **Token and password files saved with a byte order mark are read:** a file written by an editor of Windows as "UTF-8 with BOM" kept the mark in front of the secret, so the credential was refused or could not be sent in a header. The mark is dropped now; a file in another encoding (UTF-16) is refused with a clear message. The same holds for the identity key file of the server (shared module of the SDK).
 - **A bundle can carry a signed serial, and a node can refuse a bundle that is not newer than the last one it applied (`--require-bundle-serial`, off):** `registry make-bundle --serial N --sign-with KEY` writes the serial into `bundle.json` and signs it (`bundle.json.sig`); `registry apply-bundle --require-bundle-serial` refuses a bundle without a serial, with a signature that does not verify, or with a serial that is not higher than the one kept in `<registry>.serial` (`--allow-downgrade` lets it through, as for versions). Bundles without a serial keep being accepted when the option is off. Tests cover the repeat of an old bundle, a changed serial, a missing signature and the cut of an update.
