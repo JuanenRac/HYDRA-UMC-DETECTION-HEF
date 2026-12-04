@@ -20,7 +20,6 @@ from typing import Any
 import contextlib
 import hashlib
 import json
-import math
 import os
 import re
 import tempfile
@@ -28,6 +27,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from hydra_umc_detection_hef.finite import is_finite
 
 _VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
@@ -122,7 +122,7 @@ def accuracy_ratio(entry: "ModelEntry") -> float | None:
 
 
 def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and is_finite(value)
 
 
 def validate_io_contract(contract: object) -> list[str]:

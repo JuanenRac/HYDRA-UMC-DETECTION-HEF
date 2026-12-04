@@ -22,11 +22,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from dataclasses import replace
 from typing import Any
 
 from .registry import ModelEntry, RegistryError
+from hydra_umc_detection_hef.finite import is_finite
 
 MAX_IMAGES = 100_000
 MAX_BOXES_PER_IMAGE = 1000
@@ -44,7 +44,7 @@ def _box(raw: Any, where: str) -> tuple[float, float, float, float]:
     values = []
     for key in BOX_KEYS:
         v = raw[key]
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not is_finite(v):
             raise AccuracyError(f"{where}: box.{key} must be a finite number")
         values.append(float(v))
     x0, y0, x1, y1 = values
@@ -75,7 +75,7 @@ def _images(doc: Any, what: str, scored: bool) -> dict[str, list[dict[str, Any]]
             entry: dict[str, Any] = {"class_id": class_id, "box": _box(item["box"], where)}
             if scored:
                 score = item["score"]
-                if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0.0 <= score <= 1.0:
+                if isinstance(score, bool) or not isinstance(score, (int, float)) or not is_finite(score) or not 0.0 <= score <= 1.0:
                     raise AccuracyError(f"{where}: score must be a number in 0..1")
                 entry["score"] = float(score)
             parsed.append(entry)
@@ -148,7 +148,7 @@ def record_accuracy(entry: ModelEntry, quantized: dict[str, Any], reference: flo
         ref_value = reference["map50"]
     else:
         ref_value = reference
-    if isinstance(ref_value, bool) or not isinstance(ref_value, (int, float)) or not math.isfinite(ref_value) or not 0.0 < ref_value <= 1.0:
+    if isinstance(ref_value, bool) or not isinstance(ref_value, (int, float)) or not is_finite(ref_value) or not 0.0 < ref_value <= 1.0:
         raise AccuracyError("the reference score must be a number above 0 and at most 1")
     block = {"metric": "map50", "quantized": round(float(quantized["map50"]), 6), "reference": round(float(ref_value), 6),
              "dataset_sha256": quantized["dataset_sha256"], "samples": int(quantized["images"])}
