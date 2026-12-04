@@ -21,8 +21,8 @@ the frame. Kept boxes are clipped to the frame (a box a little over the edge is 
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
+from hydra_umc_detection_hef.finite import is_finite
 
 DEFAULT_SCORE_THRESHOLD = 0.0
 
@@ -119,7 +119,7 @@ def decode_nms_by_class(
     if len(output) != len(classes):
         raise DecodeError(f"output has {len(output)} classes, the model has {len(classes)}")
     threshold = score_threshold if score_threshold is not None else out.get("score_threshold", DEFAULT_SCORE_THRESHOLD)
-    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or not 0.0 <= threshold <= 1.0:
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not is_finite(threshold) or not 0.0 <= threshold <= 1.0:
         raise DecodeError(f"score threshold must be a number from 0 to 1, got {threshold!r}")
     per_class_cap = out.get("max_detections_per_class")
     ymin_first = out.get("bbox_order") == "ymin,xmin,ymax,xmax"
@@ -144,7 +144,7 @@ def decode_nms_by_class(
                 break
             if not isinstance(row, (list, tuple)) or len(row) != 5:
                 continue
-            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in row):
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not is_finite(v) for v in row):
                 continue
             a, b, c, d, score = (float(v) for v in row)
             if not 0.0 <= score <= 1.0 or score < threshold:
