@@ -29,6 +29,7 @@ from .compatibility import model_identity, safe_load
 from .loaded import LoadedModels, ReportError
 from .settings_file import RuntimeSettings
 from .registry import AmbiguousModelError, ChecksumCache, RegistryError, duplicate_versions, find_latest, load_registry
+from .host_guard import HostGuardMixin
 
 
 def _write_json(handler: BaseHTTPRequestHandler, status: int, payload: object) -> None:
@@ -67,7 +68,7 @@ def _reject_constant(name: str) -> float:
     raise ValueError(f"{name} is not a valid JSON number")
 
 
-class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
+class Handler(HostGuardMixin, HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
     server: "RegistryServer"
     metrics_service = "hydra-umc-detection-hef"
 
