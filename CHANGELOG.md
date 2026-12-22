@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The README files in the eight languages state the current number of automated tests, 464.
+
 ### Added
 
 - Tests for the limits and failures of the update bundle reader (not a zip, too many members, size over the limit, repeated or escaping member names, missing or malformed `bundle.json`, bad serial, listed and packed files that differ, checksum mismatch, missing registry signature), of the update journal helpers (unreadable serial file, corrupt journal, way back of replaced models) and of the key and signature readers (missing, malformed and wrong-size keys that are never printed, tampered signed bytes, missing optional package).
