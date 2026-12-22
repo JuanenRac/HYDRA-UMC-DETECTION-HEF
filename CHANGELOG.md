@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The signature test no longer fails at random: the altered signature now always differs from the real one, instead of using a fixed last byte that matched the real signature about once in 256 runs.
+
 ### Changed
 
 - The README files in the eight languages state the current number of automated tests, 464.
