@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.5] - Reliable signature test and limits of the update bundle reader
 
 ### Fixed
 
