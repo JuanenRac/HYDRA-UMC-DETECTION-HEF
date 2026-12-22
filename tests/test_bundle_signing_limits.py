@@ -233,8 +233,11 @@ class KeyAndSignatureReaderTest(unittest.TestCase):
         with self.assertRaises(RegistryError) as caught:
             signing.verify_bytes(b"manifest!", signature, public, "bundle.json")
         self.assertIn("does not match its content", str(caught.exception))
+        # Flip the last byte so the altered signature always differs from the real one.
+        altered = signature[:-2] + format(int(signature[-2:], 16) ^ 0x01, "02x")
+        self.assertNotEqual(altered, signature)
         with self.assertRaises(RegistryError):
-            signing.verify_bytes(b"manifest", signature[:-2] + "00", public, "bundle.json")
+            signing.verify_bytes(b"manifest", altered, public, "bundle.json")
         with self.assertRaises(RegistryError):
             signing.verify_bytes(b"manifest", "zz", public, "bundle.json")
 
