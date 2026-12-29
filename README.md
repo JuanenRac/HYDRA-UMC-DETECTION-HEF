@@ -113,6 +113,16 @@ The diagram above already fixes the intended pipeline shape: PyTorch/YOLO traini
 * **Why `safe_load()` checks architecture before checksum, not the other way around.** Architecture compatibility is pure metadata (no I/O); checksum verification needs to read a real file. Checking the cheap, fundamental gate first means a model compiled for the wrong Hailo chip is rejected before the filesystem is ever touched, and the rejection reason names the most fundamental failing check rather than a misleading "file missing" for a model that was never going to run on this hardware anyway.
 * **Why architecture compatibility is exact-match, not a compatibility matrix.** The Hailo Dataflow Compiler bakes the target chip into a `.hef` at compile time - claiming e.g. a Hailo-15H can run a Hailo-8 `.hef` would need real cross-architecture validation on real hardware this environment doesn't have. Exact match is the only compatibility claim honestly verifiable from registry metadata alone.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/registry.png" alt="Model registry" width="100%">
+</p>
+
+<p align="center"><em>The model registry validated, and the latest version of a model with its input, classes and checksum.</em></p>
+
 ## ✨ Features
 
 * ✅ **Real v0 - model registry:** `registry.py` parses and schema-validates a JSON registry of compiled models, detects duplicate name+version entries, finds the latest version for a name/task, and sha256-checksums local `.hef` files against it. Exposed via `registry validate`/`registry latest`/`registry add` below - no Hailo SDK or hardware needed to run or test it.
@@ -275,7 +285,7 @@ HYDRA-UMC-DETECTION-HEF/
 ├── docs/                                        the command-line reference
 ├── systemd/                                     service unit for the CM5
 ├── tools/                                       build and test runner, version bump, CI validator, README and picture generators and checks
-├── images/                                      banner and the pictures of the README
+├── images/                                      README banner and screenshots
 ├── .github/                                     CI workflow and issue templates
 ├── pyproject.toml                               package metadata and dependencies
 ├── hydra-umc.project.json                       manifest: version, maturity, family

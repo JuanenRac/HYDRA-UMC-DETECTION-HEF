@@ -119,6 +119,16 @@ INT8/INT4 量化（生成 `.har`），最后打包为 [HYDRA-UMC-VISION-NODE](ht
 * **为何 `safe_load()` 先检查架构再检查校验和，而不是反过来。** 架构兼容性是纯粹的元数据（无需 I/O）；校验和验证则需要读取真实文件。先检查这个廉价、根本性的关卡，意味着一个为错误 Hailo 芯片编译的模型会在文件系统被真正触碰之前就被拒绝，而拒绝理由指出的是真正失败的根本性检查，而不是对一个本来就永远不会在这个硬件上运行的模型给出一个误导性的"文件缺失"。
 * **为何架构兼容性是精确匹配，而不是一张兼容性矩阵。** Hailo Dataflow Compiler 在编译时就把目标芯片烙进了 `.hef` 里——比如声称 Hailo-15H 可以运行一个 Hailo-8 的 `.hef`，需要在真实硬件上做真正的跨架构验证，而这个环境并不具备。精确匹配是仅凭注册表元数据就能诚实验证的唯一兼容性主张。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/registry.png" alt="模型注册表" width="100%">
+</p>
+
+<p align="center"><em>校验通过的模型注册表，以及某模型最新版本的输入、类别和校验和。</em></p>
+
 ## ✨ 功能
 
 * ✅ **真实 v0 —— 模型注册表：** `registry.py` 解析并按模式校验已编译模型的 JSON 注册表，检测重复的名称+版本条目，按名称/任务查找最新版本，并对本地 `.hef` 文件进行 sha256 校验和核对。通过下方的 `registry validate`/`registry latest`/`registry add` 暴露——运行或测试都不需要 Hailo SDK 或硬件。
@@ -289,7 +299,7 @@ HYDRA-UMC-DETECTION-HEF/
 ├── docs/                                        命令行参考
 ├── systemd/                                     CM5 的服务单元
 ├── tools/                                       构建与测试运行器、版本提升、CI 校验、README 与图片的生成和检查
-├── images/                                      横幅图与 README 的图片
+├── images/                                      README 横幅和截图
 ├── .github/                                     CI 工作流和 Issue 模板
 ├── pyproject.toml                               包元数据与依赖
 ├── hydra-umc.project.json                       清单：版本、成熟度、系列

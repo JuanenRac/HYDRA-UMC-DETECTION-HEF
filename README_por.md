@@ -111,6 +111,16 @@ O diagrama acima já fixa a forma prevista do pipeline: o treino em PyTorch/YOLO
 * **Porque o `safe_load()` verifica a arquitetura antes da soma de verificação, e não o contrário.** A compatibilidade de arquitetura são metadados puros (sem E/S); a verificação da soma precisa de ler um ficheiro real. Verificar primeiro a porta barata e fundamental significa que um modelo compilado para o chip Hailo errado é rejeitado antes de o sistema de ficheiros ser sequer tocado, e o motivo da rejeição nomeia a verificação falhada mais fundamental em vez de um enganador "ficheiro em falta" para um modelo que nunca ia correr neste hardware de qualquer forma.
 * **Porque a compatibilidade de arquitetura é de correspondência exata, e não uma matriz de compatibilidade.** O Hailo Dataflow Compiler fixa o chip de destino num `.hef` em tempo de compilação - afirmar, por exemplo, que um Hailo-15H pode executar um `.hef` do Hailo-8 exigiria validação real entre arquiteturas em hardware real que este ambiente não tem. A correspondência exata é a única afirmação de compatibilidade honestamente verificável apenas a partir dos metadados do registo.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/registry.png" alt="Registo de modelos" width="100%">
+</p>
+
+<p align="center"><em>O registo de modelos validado e a versão mais recente de um modelo, com a entrada, as classes e a soma de verificação.</em></p>
+
 ## ✨ Funcionalidades
 
 * ✅ **Real v0 - registo de modelos:** o `registry.py` analisa e valida por esquema um registo JSON de modelos compilados, deteta entradas duplicadas de nome+versão, encontra a versão mais recente para um nome/tarefa e verifica por sha256 os ficheiros `.hef` locais contra ele. Exposto através de `registry validate`/`registry latest`/`registry add` abaixo - não precisa de SDK Hailo nem de hardware para ser executado ou testado.
@@ -275,7 +285,7 @@ HYDRA-UMC-DETECTION-HEF/
 ├── docs/                                        a referência da linha de comandos
 ├── systemd/                                     unidade de serviço para o CM5
 ├── tools/                                       executor de compilação e testes, subida de versão, validador de CI, geradores e verificações de README e imagens
-├── images/                                      faixa e imagens do README
+├── images/                                      Banner e capturas do README
 ├── .github/                                     fluxo de CI e modelos de questões
 ├── pyproject.toml                               metadados do pacote e dependências
 ├── hydra-umc.project.json                       manifesto: versão, maturidade, família
