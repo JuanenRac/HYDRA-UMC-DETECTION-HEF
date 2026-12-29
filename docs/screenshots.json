@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "registry.png",
+      "alt": {
+        "en": "Model registry",
+        "es": "Registro de modelos",
+        "fr": "Registre de modèles",
+        "it": "Registro dei modelli",
+        "de": "Modellregister",
+        "zh": "模型注册表",
+        "ja": "モデルレジストリ",
+        "pt": "Registo de modelos"
+      },
+      "caption": {
+        "en": "The model registry validated, and the latest version of a model with its input, classes and checksum.",
+        "es": "El registro de modelos validado, y la última versión de un modelo con su entrada, clases y suma de comprobación.",
+        "fr": "Le registre de modèles validé, et la dernière version d'un modèle avec son entrée, ses classes et sa somme de contrôle.",
+        "it": "Il registro dei modelli validato e l'ultima versione di un modello con ingresso, classi e checksum.",
+        "de": "Das geprüfte Modellregister und die neueste Version eines Modells mit Eingabe, Klassen und Prüfsumme.",
+        "zh": "校验通过的模型注册表，以及某模型最新版本的输入、类别和校验和。",
+        "ja": "検証済みのモデルレジストリと、モデルの最新版の入力・クラス・チェックサム。",
+        "pt": "O registo de modelos validado e a versão mais recente de um modelo, com a entrada, as classes e a soma de verificação."
+      }
+    }
+  ]
+}

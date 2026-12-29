@@ -113,6 +113,16 @@ El diagrama de arriba ya fija la forma prevista del pipeline: el entrenamiento P
 * **Por qué `safe_load()` comprueba arquitectura antes que checksum, no al revés.** La compatibilidad de arquitectura es metadata pura (sin I/O); la verificación de checksum necesita leer un archivo real. Comprobar primero la verja barata y fundamental significa que un modelo compilado para el chip Hailo equivocado se rechaza antes de tocar siquiera el sistema de archivos, y la razón del rechazo nombra la comprobación fundamental que realmente falló en vez de un "archivo ausente" engañoso para un modelo que nunca iba a correr en este hardware de todas formas.
 * **Por qué la compatibilidad de arquitectura es coincidencia exacta, no una matriz de compatibilidad.** El Hailo Dataflow Compiler graba el chip objetivo en el `.hef` en tiempo de compilación - afirmar que, por ejemplo, un Hailo-15H puede correr un `.hef` de Hailo-8 necesitaría validación cruzada de arquitecturas en hardware real que este entorno no tiene. La coincidencia exacta es la única afirmación de compatibilidad honestamente verificable solo con la metadata del registro.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/registry.png" alt="Registro de modelos" width="100%">
+</p>
+
+<p align="center"><em>El registro de modelos validado, y la última versión de un modelo con su entrada, clases y suma de comprobación.</em></p>
+
 ## ✨ Funciones
 
 * ✅ **Real v0 - registro de modelos:** `registry.py` parsea y valida por esquema un registro JSON de modelos compilados, detecta entradas duplicadas nombre+versión, encuentra la última versión para un nombre/tarea, y verifica archivos `.hef` locales por checksum sha256 contra el registro. Expuesto vía `registry validate`/`registry latest`/`registry add` más abajo - no hace falta el SDK de Hailo ni hardware para ejecutarlo ni testearlo.
@@ -275,7 +285,7 @@ HYDRA-UMC-DETECTION-HEF/
 ├── docs/                                        la referencia de la línea de órdenes
 ├── systemd/                                     unidad de servicio para la CM5
 ├── tools/                                       ejecutor de compilación y pruebas, subida de versión, validador de CI, generadores y comprobaciones de README e imágenes
-├── images/                                      banner y las imágenes del README
+├── images/                                      Banner y capturas del README
 ├── .github/                                     flujo de CI y plantillas de incidencias
 ├── pyproject.toml                               metadatos del paquete y dependencias
 ├── hydra-umc.project.json                       manifiesto: versión, madurez, familia
