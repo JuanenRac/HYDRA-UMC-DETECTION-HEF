@@ -295,7 +295,7 @@ HYDRA-UMC-DETECTION-HEF/
 │   ├── compatibility.py                         .hef 的安全加载关口
 │   ├── api.py                                   只读 HTTP 接口
 │   └── main.py                                  命令行与启动
-├── tests/                                       93 项测试
+├── tests/                                       464 项测试
 ├── docs/                                        命令行参考
 ├── systemd/                                     CM5 的服务单元
 ├── tools/                                       构建与测试运行器、版本提升、CI 校验、README 与图片的生成和检查

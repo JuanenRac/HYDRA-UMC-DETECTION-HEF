@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Repository structure: the number of automated tests shown in the tree and in the picture is the current one (464).
 ### Added
 
 - A screenshot of the command line in the README, in the eight languages, from a real run with made-up sample data.
