@@ -281,7 +281,7 @@ HYDRA-UMC-DETECTION-HEF/
 │   ├── compatibility.py                         das sichere Ladetor für eine .hef
 │   ├── api.py                                   schreibgeschützte HTTP-Schnittstelle
 │   └── main.py                                  Kommandozeile und Start
-├── tests/                                       93 Tests
+├── tests/                                       464 Tests
 ├── docs/                                        die Kommandozeilen-Referenz
 ├── systemd/                                     Dienst-Unit für den CM5
 ├── tools/                                       Build- und Testläufer, Versionserhöhung, CI-Prüfer, README- und Bildgeneratoren samt Prüfungen

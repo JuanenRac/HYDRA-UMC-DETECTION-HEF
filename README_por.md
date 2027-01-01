@@ -281,7 +281,7 @@ HYDRA-UMC-DETECTION-HEF/
 │   ├── compatibility.py                         a porta de carga segura de um .hef
 │   ├── api.py                                   interface HTTP só de leitura
 │   └── main.py                                  linha de comandos e arranque
-├── tests/                                       93 testes
+├── tests/                                       464 testes
 ├── docs/                                        a referência da linha de comandos
 ├── systemd/                                     unidade de serviço para o CM5
 ├── tools/                                       executor de compilação e testes, subida de versão, validador de CI, geradores e verificações de README e imagens

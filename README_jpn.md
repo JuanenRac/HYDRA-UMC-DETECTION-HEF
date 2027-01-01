@@ -303,7 +303,7 @@ HYDRA-UMC-DETECTION-HEF/
 │   ├── compatibility.py                         .hef の安全なロードのゲート
 │   ├── api.py                                   読み取り専用の HTTP 窓口
 │   └── main.py                                  コマンドラインと起動
-├── tests/                                       93 件
+├── tests/                                       464 件
 ├── docs/                                        コマンドラインのリファレンス
 ├── systemd/                                     CM5 用のサービスユニット
 ├── tools/                                       ビルド・テスト実行、バージョン引き上げ、CI 検証、README と図の生成・検査
